@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حاسبة تصفية الغزل - الحمام تكس للاستيراد وتجارة الغزول</title>
+  <meta name="description" content="حاسبة تصفية الغزل لشركة الحمام تكس للاستيراد وتجارة الغزول - إدارة مجدي السعيد حمام">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d2f45;
+      --ink-soft: #3b5069;
+      --cream: #f7f4ee;
+      --paper: #ffffff;
+      --line: #e3ddd1;
+      --gold: #b8903f;
+      --gold-soft: #f3ead6;
+      --teal: #2f6b68;
+      --danger: #a33a2e;
+      --muted: #6b7686;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(29,47,69,.06), 0 8px 24px rgba(29,47,69,.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== الرأس ===== */
+    .masthead { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 1px, transparent 1px 14px);
+      pointer-events: none;
+    }
+    .masthead-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-mark svg { width: 28px; height: 28px; }
+    .brand h1 { font-size: 1.35rem; margin: 0; font-weight: 700; }
+    .brand p { margin: 2px 0 0; color: #c9d3e0; font-size: .92rem; }
+    .management { border-inline-start: 2px solid var(--gold); padding-inline-start: 14px; font-size: .95rem; }
+    .management span { display: block; color: #c9d3e0; font-size: .82rem; }
+    .management strong { font-weight: 600; }
+
+    /* ===== المحتوى ===== */
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+    .page-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .page-title h2 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+    .page-title p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+    .card + .card { margin-top: 18px; }
+    .card-head { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .card-head h3 { margin: 0; font-size: 1.08rem; font-weight: 600; }
+    .card-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-weight: 600; font-size: .95rem; }
+    .field label .req { color: var(--danger); margin-inline-start: 2px; }
+    .field label .opt { color: var(--muted); font-weight: 400; font-size: .85rem; margin-inline-start: 4px; }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 11px 13px;
+      border: 1px solid #cfc8ba;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(47,107,104,.18); }
+    input[aria-invalid="true"] { border-color: var(--danger); background: #fdf5f4; }
+    .hint { color: var(--muted); font-size: .84rem; }
+    .error-text { color: var(--danger); font-size: .86rem; display: none; }
+    .error-text.show { display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+      min-height: 46px;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--ink-soft); }
+    .btn-secondary { background: #fff; color: var(--ink); border-color: #cfc8ba; }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #a27f33; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn:focus-visible { outline: 3px solid rgba(184,144,63,.5); outline-offset: 2px; }
+
+    /* ===== ملخص النتيجة ===== */
+    .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .stat { background: var(--gold-soft); border-radius: 8px; padding: 14px; }
+    .stat small { display: block; color: var(--ink-soft); font-size: .84rem; }
+    .stat strong { font-size: 1.2rem; font-weight: 700; }
+
+    /* ===== التصدير والمشاركة ===== */
+    .share-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .share-grid .btn { width: 100%; font-size: .95rem; padding: 11px 14px; }
+    @media (max-width: 640px) {
+      .share-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ===== كشف التصفية ===== */
+    #report { display: none; }
+    #report.show { display: block; }
+
+    .report { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-top: 22px; }
+    .report-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 2px solid var(--ink);
+    }
+    .report-head .co h1 { margin: 0; font-size: 1.3rem; }
+    .report-head .co p { margin: 4px 0 0; color: var(--ink-soft); font-size: .95rem; }
+    .report-head .meta { text-align: start; font-size: .92rem; color: var(--ink-soft); }
+    .report h2 { font-size: 1.1rem; margin: 20px 0 12px; font-weight: 700; }
+
+    table.ledger { width: 100%; border-collapse: collapse; font-size: .98rem; }
+    table.ledger th, table.ledger td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: start; }
+    table.ledger th { width: 45%; color: var(--ink-soft); font-weight: 500; background: #faf8f4; }
+    table.ledger td { font-weight: 600; }
+    table.ledger tr.total th, table.ledger tr.total td {
+      background: var(--gold-soft); color: var(--ink); font-size: 1.05rem; font-weight: 700; border-bottom: 2px solid var(--ink);
+    }
+    .report-foot { margin-top: 24px; text-align: center; color: var(--muted); font-size: .82rem; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 8px;
+      font-size: .95rem; box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+      max-width: calc(100% - 40px); text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .footer-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 28px; }
+
+    /* ===== الموبايل ===== */
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .summary { grid-template-columns: 1fr; }
+      .actions .btn { flex: 1 1 100%; }
+      .card { padding: 18px; }
+      .management { border-inline-start: none; border-top: 1px solid rgba(255,255,255,.2); padding: 10px 0 0; width: 100%; }
+      .masthead-inner { padding: 22px 16px; }
+      .brand h1 { font-size: 1.15rem; }
+      .report { padding: 18px; }
+      table.ledger th { width: 42%; }
+    }
+
+    /* ===== الطباعة / حفظ PDF ===== */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      html, body { background: #fff !important; min-height: 0; }
+      /* إخفاء كل شيء ما عدا الكشف، مع بقاء الكشف في مكانه داخل الصفحة */
+      body * { visibility: hidden !important; }
+      #report, #report * { visibility: visible !important; }
+      #report { position: absolute; top: 0; left: 0; right: 0; display: block !important; }
+      .report { border: none; padding: 0; margin: 0; box-shadow: none; border-radius: 0; }
+      .report-head { border-bottom-color: #000; }
+      table.ledger tr.total th, table.ledger tr.total td {
+        background: #f1ead8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.ledger th { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b8903f" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M4.5 9.5c3 1.5 12 1.5 15 0M4.5 14.5c3-1.5 12-1.5 15 0M12 4c-1.6 3 -1.6 13 0 16"/>
+          </svg>
+        </div>
+        <div>
+          <h1>الحمام تكس للاستيراد وتجارة الغزول</h1>
+          <p>حاسبة تصفية الغزل</p>
+        </div>
+      </div>
+      <div class="management">
+        <span>الإدارة</span>
+        <strong>إدارة مجدي السعيد حمام</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h2>حاسبة تصفية الغزل</h2>
+      <p>أدخل بيانات الشيكارات ثم اضغط حساب التصفية.</p>
+    </div>
+
+    <form id="filterForm" class="card" novalidate>
+      <div class="card-head">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>بيانات التصفية</h3>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="customerName">اسم العميل<span class="req">*</span></label>
+          <input type="text" id="customerName" autocomplete="off" placeholder="مثال: شركة النيل للمنسوجات" maxlength="120">
+          <div class="error-text" id="err-customerName">أدخل اسم العميل.</div>
+        </div>
+
+        <div class="field">
+          <label for="yarnType">نوع الغزل<span class="req">*</span></label>
+          <input type="text" id="yarnType" autocomplete="off" placeholder="مثال: غزل قطن 30/1" maxlength="120">
+          <div class="error-text" id="err-yarnType">أدخل نوع الغزل.</div>
+        </div>
+
+        <div class="field">
+          <label for="bagCount">عدد الشكاير<span class="req">*</span></label>
+          <input type="number" id="bagCount" inputmode="numeric" min="1" step="1" placeholder="0">
+          <div class="error-text" id="err-bagCount">أدخل عددًا صحيحًا أكبر من صفر.</div>
+        </div>
+
+        <div class="field">
+          <label for="grossWeight">الوزن القائم (كجم)<span class="req">*</span></label>
+          <input type="number" id="grossWeight" inputmode="decimal" min="0" step="any" placeholder="0">
+          <div class="error-text" id="err-grossWeight">أدخل الوزن القائم بالكيلو، أكبر من صفر.</div>
+        </div>
+
+        <div class="field">
+          <label for="bagWeight">وزن الشيكارة الفارغة (جم)<span class="req">*</span></label>
+          <input type="number" id="bagWeight" inputmode="decimal" min="0" step="any" value="600">
+          <span class="hint">القيمة الافتراضية 600 جرام، ويمكن تعديلها.</span>
+          <div class="error-text" id="err-bagWeight">أدخل وزن الشيكارة بالجرام، ولا يقل عن صفر.</div>
+        </div>
+
+        <div class="field">
+          <label for="pricePerKg">سعر الكيلو بالجنيه المصري <span class="opt">(اختياري)</span></label>
+          <input type="number" id="pricePerKg" inputmode="decimal" min="0" step="any" placeholder="اتركه فارغًا إن لم يلزم">
+          <span class="hint">إذا تُرك فارغًا تُكمل التصفية بدون تسعير.</span>
+          <div class="error-text" id="err-pricePerKg">أدخل سعرًا صحيحًا، ولا يقل عن صفر.</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="calcBtn">حساب التصفية</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">تصفية جديدة</button>
+        <button type="button" class="btn btn-gold" id="printBtn" disabled>طباعة الكشف / حفظ PDF</button>
+      </div>
+    </form>
+
+    <section class="card" id="resultCard" aria-live="polite" style="display:none">
+      <div class="card-head">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>نتيجة التصفية</h3>
+      </div>
+      <div class="summary">
+        <div class="stat">
+          <small>إجمالي وزن الشكاير المخصوم</small>
+          <strong id="sumBags">—</strong>
+        </div>
+        <div class="stat">
+          <small>صافي وزن الغزل</small>
+          <strong id="sumNet">—</strong>
+        </div>
+        <div class="stat">
+          <small>إجمالي قيمة الغزل</small>
+          <strong id="sumValue">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="shareCard" style="display:none" aria-label="تصدير ومشاركة">
+      <div class="card-head">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>تصدير ومشاركة</h3>
+      </div>
+      <div class="share-grid">
+        <button type="button" class="btn btn-secondary" id="pdfBtn">حفظ PDF / طباعة</button>
+        <button type="button" class="btn btn-secondary" id="pngBtn">حفظ صورة PNG</button>
+        <button type="button" class="btn btn-secondary" id="csvBtn">تصدير Excel (CSV)</button>
+        <button type="button" class="btn btn-secondary" id="shareBtn">مشاركة الصورة</button>
+        <button type="button" class="btn btn-secondary" id="whatsappBtn">إرسال الصورة عبر واتساب</button>
+      </div>
+      <p class="hint" style="margin:12px 0 0">المشاركة ترسل صورة الكشف. إن لم يدعم المتصفح مشاركة الصور يتم تنزيلها لإرفاقها يدويًا.</p>
+    </section>
+
+    <!-- كشف التصفية (يظهر بعد الحساب، ويُطبع أو يُحفظ PDF) -->
+    <section id="report" aria-label="كشف تصفية الغزل">
+      <article class="report">
+        <div class="report-head">
+          <div class="co">
+            <h1>الحمام تكس للاستيراد وتجارة الغزول</h1>
+            <p>إدارة مجدي السعيد حمام</p>
+          </div>
+          <div class="meta">
+            <div id="rDateTime"></div>
+          </div>
+        </div>
+
+        <h2>كشف تصفية الغزل</h2>
+
+        <table class="ledger">
+          <tbody>
+            <tr><th>اسم العميل</th><td id="rName"></td></tr>
+            <tr><th>نوع الغزل</th><td id="rType"></td></tr>
+            <tr><th>التاريخ والوقت</th><td id="rTime"></td></tr>
+            <tr><th>عدد الشكاير</th><td id="rBags"></td></tr>
+            <tr><th>الوزن القائم</th><td id="rGross"></td></tr>
+            <tr><th>وزن الشيكارة الواحدة</th><td id="rBagG"></td></tr>
+            <tr><th>إجمالي وزن الشكاير المخصوم</th><td id="rBagsKg"></td></tr>
+            <tr><th>صافي وزن الغزل بعد التصفية</th><td id="rNet"></td></tr>
+            <tr><th>سعر الكيلو بالجنيه المصري</th><td id="rPrice"></td></tr>
+            <tr class="total"><th>إجمالي قيمة الغزل</th><td id="rValue"></td></tr>
+          </tbody>
+        </table>
+
+        <p class="report-foot">الحمام تكس للاستيراد وتجارة الغزول - إدارة مجدي السعيد حمام</p>
+      </article>
+    </section>
+
+    <p class="footer-note">جميع الحسابات تتم داخل المتصفح، ولا تُحفظ البيانات على أي خادم.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEFAULT_BAG_GRAMS = 600;
+  var FONT = "'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif";
+
+  function $(id) { return document.getElementById(id); }
+
+  var els = {
+    form: $("filterForm"),
+    name: $("customerName"),
+    type: $("yarnType"),
+    bags: $("bagCount"),
+    gross: $("grossWeight"),
+    bagW: $("bagWeight"),
+    price: $("pricePerKg"),
+    printBtn: $("printBtn"),
+    resetBtn: $("resetBtn"),
+    resultCard: $("resultCard"),
+    shareCard: $("shareCard"),
+    report: $("report"),
+    toast: $("toast")
+  };
+
+  var lastResult = null;
+  var lastBlob = null; // صورة الكشف جاهزة مسبقًا لتكون المشاركة فورية
+
+  // ---------- أدوات الأرقام ----------
+
+  // تقريب عشري دقيق (يتجنب خطأ الفاصلة العائمة مثل 1.005 -> 1)
+  function round(n, d) {
+    if (!isFinite(n)) return n;
+    var s = String(n);
+    if (s.indexOf("e") !== -1) {
+      var p = Math.pow(10, d);
+      return Math.round(n * p) / p;
+    }
+    return Number(Math.round(Number(s + "e" + d)) + "e-" + d);
+  }
+
+  // بالأرقام العربية، بدون أصفار عشرية إلا عند وجود كسر فعلي
+  function fmt(value, maxDecimals) {
+    return (round(Number(value), maxDecimals) || 0).toLocaleString("ar-EG", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: maxDecimals
+    });
+  }
+
+  // بالأرقام الإنجليزية، للملفات (CSV) حتى يتعامل معها Excel كأرقام
+  function plainFmt(value, maxDecimals) {
+    return (round(Number(value), maxDecimals) || 0).toLocaleString("en-US", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: maxDecimals
+    });
+  }
+
+  // ---------- أدوات الواجهة ----------
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { els.toast.classList.remove("show"); }, 3000);
+  }
+
+  function setError(input, errId, invalid, message) {
+    var err = $(errId);
+    if (invalid) {
+      input.setAttribute("aria-invalid", "true");
+      err.textContent = message || err.dataset.default || "";
+      err.classList.add("show");
+    } else {
+      input.removeAttribute("aria-invalid");
+      err.classList.remove("show");
+    }
+  }
+
+  // null إن كان فارغًا، NaN إن كان غير صالح
+  function readNumber(input) {
+    var raw = String(input.value).trim();
+    if (raw === "") return null;
+    var n = Number(raw);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function formatDateTime(date) {
+    return date.toLocaleString("ar-EG", {
+      year: "numeric", month: "long", day: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+  }
+
+  function localDateStamp(d) {
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  // ---------- التحقق من البيانات ----------
+
+  function validate() {
+    var ok = true;
+    var result = {};
+
+    var name = els.name.value.trim();
+    setError(els.name, "err-customerName", !name);
+    if (!name) ok = false;
+    result.name = name;
+
+    var type = els.type.value.trim();
+    setError(els.type, "err-yarnType", !type);
+    if (!type) ok = false;
+    result.type = type;
+
+    var bags = readNumber(els.bags);
+    var bagsBad = bags === null || isNaN(bags) || !Number.isInteger(bags) || bags < 1;
+    setError(els.bags, "err-bagCount", bagsBad);
+    if (bagsBad) ok = false;
+
+    var gross = readNumber(els.gross);
+    var grossBad = gross === null || isNaN(gross) || gross <= 0;
+    setError(els.gross, "err-grossWeight", grossBad);
+    if (grossBad) ok = false;
+
+    var bagW = readNumber(els.bagW);
+    var bagWBad = bagW === null || isNaN(bagW) || bagW < 0;
+    setError(els.bagW, "err-bagWeight", bagWBad);
+    if (bagWBad) ok = false;
+
+    // السعر اختياري: الفارغ مقبول، والقيمة غير الصالحة مرفوضة
+    var price = readNumber(els.price);
+    var priceBad = price !== null && (isNaN(price) || price < 0);
+    setError(els.price, "err-pricePerKg", priceBad);
+    if (priceBad) ok = false;
+
+    if (!ok) return null;
+
+    // وزن الشكاير الفارغة يجب أن يكون أقل من الوزن القائم
+    var bagsKg = round(bags * bagW / 1000, 3);
+    if (bagsKg >= gross) {
+      setError(els.gross, "err-grossWeight", true,
+        "الوزن القائم يجب أن يكون أكبر من وزن الشكاير الفارغة.");
+      showToast("وزن الشكاير الفارغة يساوي الوزن القائم أو يزيد عنه. راجع البيانات.");
+      return null;
+    }
+
+    result.bags = bags;
+    result.gross = gross;
+    result.bagG = bagW;
+    result.price = price;
+    return result;
+  }
+
+  // ---------- الحسابات ----------
+
+  // كل قيمة تُقرَّب مرة واحدة هنا، فيطابق المعروض دائمًا ما يُحسب منه
+  function calculate(d) {
+    var bagsKg = round(d.bags * d.bagG / 1000, 3);
+    var net = round(d.gross - bagsKg, 3);
+    var value = d.price === null ? null : round(net * d.price, 2);
+    return {
+      name: d.name, type: d.type, bags: d.bags, gross: d.gross, bagG: d.bagG,
+      bagsKg: bagsKg, net: net, price: d.price, value: value
+    };
+  }
+
+  // ---------- عرض النتائج ----------
+
+  function render(r) {
+    var dt = formatDateTime(new Date());
+
+    $("sumBags").textContent = fmt(r.bagsKg, 3) + " كجم";
+    $("sumNet").textContent = fmt(r.net, 3) + " كجم";
+    $("sumValue").textContent = r.value === null ? "غير مسعّر" : fmt(r.value, 2) + " جنيه";
+
+    $("rDateTime").textContent = "التاريخ والوقت: " + dt;
+    $("rName").textContent = r.name;
+    $("rType").textContent = r.type;
+    $("rTime").textContent = dt;
+    $("rBags").textContent = fmt(r.bags, 0) + " شكارة";
+    $("rGross").textContent = fmt(r.gross, 3) + " كجم";
+    $("rBagG").textContent = fmt(r.bagG, 0) + " جرام";
+    $("rBagsKg").textContent = fmt(r.bagsKg, 3) + " كجم";
+    $("rNet").textContent = fmt(r.net, 3) + " كجم";
+    $("rPrice").textContent = r.price === null ? "غير مسعّر" : fmt(r.price, 2) + " جنيه";
+    $("rValue").textContent = r.value === null ? "غير مسعّر" : fmt(r.value, 2) + " جنيه";
+
+    els.resultCard.style.display = "block";
+    els.shareCard.style.display = "block";
+    els.report.classList.add("show");
+    els.printBtn.disabled = false;
+  }
+
+  function clearReport() {
+    els.report.classList.remove("show");
+    els.resultCard.style.display = "none";
+    els.shareCard.style.display = "none";
+    els.printBtn.disabled = true;
+    lastResult = null;
+    lastBlob = null;
+  }
+
+  // ---------- بيانات التصدير ----------
+
+  function summaryItems(r, f) {
+    var dt = $("rTime").textContent;
+    return [
+      ["اسم العميل", r.name],
+      ["نوع الغزل", r.type],
+      ["التاريخ والوقت", dt],
+      ["عدد الشكاير", f(r.bags, 0) + " شكارة"],
+      ["الوزن القائم", f(r.gross, 3) + " كجم"],
+      ["وزن الشيكارة الواحدة", f(r.bagG, 0) + " جرام"],
+      ["إجمالي وزن الشكاير المخصوم", f(r.bagsKg, 3) + " كجم"],
+      ["صافي وزن الغزل بعد التصفية", f(r.net, 3) + " كجم"],
+      ["سعر الكيلو بالجنيه المصري", r.price === null ? "غير مسعّر" : f(r.price, 2) + " جنيه"],
+      ["إجمالي قيمة الغزل", r.value === null ? "غير مسعّر" : f(r.value, 2) + " جنيه"]
+    ];
+  }
+
+  function csvEscape(value) {
+    return '"' + String(value).replace(/"/g, '""') + '"';
+  }
+
+  function buildCSV(r) {
+    var rows = [["البيان", "القيمة"]].concat(summaryItems(r, plainFmt));
+    // BOM في البداية ليقرأ Excel النص العربي بشكل صحيح
+    return "\uFEFF" + rows.map(function (row) {
+      return row.map(csvEscape).join(",");
+    }).join("\r\n");
+  }
+
+  function fileBase(r) {
+    var safeName = r.name.replace(/[\\/:*?"<>|\s]+/g, "_");
+    return "تصفية_" + safeName + "_" + localDateStamp(new Date());
+  }
+
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // ---------- رسم الكشف كصورة PNG ----------
+
+  async function makeReportImage(r) {
+    try {
+      await document.fonts.load("700 40px " + FONT);
+      await document.fonts.load("400 26px " + FONT);
+    } catch (e) { /* نكمل بالخط الاحتياطي */ }
+
+    var W = 1000, pad = 60, bandH = 150, titleY = 215, tableY = 250, rowH = 66;
+    var rows = summaryItems(r, fmt);
+    var H = tableY + rows.length * rowH + 110;
+
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var ctx = c.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "#1d2f45";
+    ctx.fillRect(0, 0, W, bandH);
+    ctx.fillStyle = "#b8903f";
+    ctx.fillRect(0, bandH, W, 4);
+
+    ctx.direction = "rtl";
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "right";
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 40px " + FONT;
+    ctx.fillText("الحمام تكس للاستيراد وتجارة الغزول", W - pad, 80);
+
+    ctx.fillStyle = "#c9d3e0";
+    ctx.font = "400 26px " + FONT;
+    ctx.fillText("إدارة مجدي السعيد حمام", W - pad, 125);
+
+    ctx.fillStyle = "#1d2f45";
+    ctx.font = "700 32px " + FONT;
+    ctx.fillText("كشف تصفية الغزل", W - pad, titleY);
+
+    rows.forEach(function (item, i) {
+      var y = tableY + i * rowH;
+      var isTotal = i === rows.length - 1;
+      var textY = y + rowH / 2 + 10;
+
+      if (isTotal) {
+        ctx.fillStyle = "#f3ead6";
+        ctx.fillRect(40, y, W - 80, rowH);
+      }
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = isTotal ? "#1d2f45" : "#3b5069";
+      ctx.font = (isTotal ? "700 30px " : "500 25px ") + FONT;
+      ctx.fillText(item[0], W - pad, textY);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1d2f45";
+      ctx.font = (isTotal ? "700 32px " : "600 26px ") + FONT;
+      ctx.fillText(item[1], pad, textY);
+
+      ctx.fillStyle = isTotal ? "#1d2f45" : "#e3ddd1";
+      ctx.fillRect(pad, y + rowH - (isTotal ? 2 : 1), W - 2 * pad, isTotal ? 2 : 1);
+    });
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#6b7686";
+    ctx.font = "400 22px " + FONT;
+    ctx.fillText("الحمام تكس للاستيراد وتجارة الغزول - إدارة مجدي السعيد حمام", W / 2, H - 40);
+
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (blob) {
+        if (blob) resolve(blob);
+        else reject(new Error("image failed"));
+      }, "image/png");
+    });
+  }
+
+  // تُولَّد الصورة فور الحساب، فلا تحدث أي معالجة غير متزامنة عند الضغط على المشاركة
+  function prepareImage() {
+    var r = lastResult;
+    lastBlob = null;
+    makeReportImage(r).then(function (blob) {
+      if (lastResult === r) lastBlob = blob;
+    }).catch(function () { /* تُعاد المحاولة عند الطلب */ });
+  }
+
+  function getImage() {
+    if (lastBlob) return Promise.resolve(lastBlob);
+    var r = lastResult;
+    return makeReportImage(r).then(function (blob) {
+      if (lastResult === r) lastBlob = blob;
+      return blob;
+    });
+  }
+
+  function requireResult() {
+    if (!lastResult) {
+      showToast("احسب التصفية أولًا ثم استخدم خيارات التصدير.");
+      return false;
+    }
+    return true;
+  }
+
+  function canShareFiles(file) {
+    try {
+      return !!(navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // مشاركة الصورة نفسها، مع تنزيلها عند عدم دعم المتصفح لمشاركة الملفات
+  function shareImage(viaWhatsApp) {
+    if (!requireResult()) return;
+    var filename = fileBase(lastResult) + ".png";
+
+    getImage().then(function (blob) {
+      var file = new File([blob], filename, { type: "image/png" });
+
+      if (canShareFiles(file)) {
+        return navigator.share({ files: [file], title: "كشف تصفية الغزل" }).catch(function (err) {
+          if (!err || err.name !== "AbortError") showToast("تعذّرت المشاركة، جرّب تنزيل الصورة.");
+        });
+      }
+
+      downloadBlob(blob, filename);
+      if (viaWhatsApp) {
+        window.open("https://wa.me/", "_blank", "noopener");
+        showToast("تم تنزيل الصورة، أرفقها في المحادثة من واتساب.");
+      } else {
+        showToast("المشاركة غير مدعومة هنا، تم تنزيل الصورة لإرسالها يدويًا.");
+      }
+    }).catch(function () {
+      showToast("تعذّر إنشاء الصورة، جرّب مرة أخرى.");
+    });
+  }
+
+  function printReport() {
+    if (requireResult()) window.print();
+  }
+
+  // ---------- الأحداث ----------
+
+  // نص الخطأ الافتراضي لكل حقل، ليُستعاد بعد أي رسالة مخصصة
+  document.querySelectorAll(".error-text").forEach(function (el) {
+    el.dataset.default = el.textContent;
+  });
+
+  els.form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = validate();
+    if (!data) {
+      clearReport();
+      var firstInvalid = els.form.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+    lastResult = calculate(data);
+    render(lastResult);
+    prepareImage();
+    els.report.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // تحديث رسالة الخطأ أثناء الكتابة
+  els.form.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    var errId = "err-" + t.id;
+    if (!$(errId)) return;
+    var bad;
+    if (t.type === "number") {
+      var v = readNumber(t);
+      if (t.id === "bagCount") bad = v === null || isNaN(v) || !Number.isInteger(v) || v < 1;
+      else if (t.id === "grossWeight") bad = v === null || isNaN(v) || v <= 0;
+      else if (t.id === "bagWeight") bad = v === null || isNaN(v) || v < 0;
+      else bad = v !== null && (isNaN(v) || v < 0);
+    } else {
+      bad = t.value.trim() === "";
+    }
+    setError(t, errId, bad);
+  });
+
+  els.resetBtn.addEventListener("click", function () {
+    els.form.reset();
+    els.bagW.value = String(DEFAULT_BAG_GRAMS);
+    document.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    document.querySelectorAll(".error-text").forEach(function (el) { el.classList.remove("show"); });
+    clearReport();
+    els.name.focus();
+    showToast("تم تفريغ النموذج، ويمكنك بدء تصفية جديدة.");
+  });
+
+  els.printBtn.addEventListener("click", printReport);
+  $("pdfBtn").addEventListener("click", printReport);
+
+  $("csvBtn").addEventListener("click", function () {
+    if (!requireResult()) return;
+    downloadBlob(
+      new Blob([buildCSV(lastResult)], { type: "text/csv;charset=utf-8" }),
+      fileBase(lastResult) + ".csv"
+    );
+    showToast("تم تنزيل ملف Excel (CSV).");
+  });
+
+  $("pngBtn").addEventListener("click", function () {
+    if (!requireResult()) return;
+    var filename = fileBase(lastResult) + ".png";
+    getImage().then(function (blob) {
+      downloadBlob(blob, filename);
+      showToast("تم تنزيل صورة الكشف.");
+    }).catch(function () {
+      showToast("تعذّر إنشاء الصورة، جرّب مرة أخرى.");
+    });
+  });
+
+  $("shareBtn").addEventListener("click", function () { shareImage(false); });
+  $("whatsappBtn").addEventListener("click", function () { shareImage(true); });
+})();
+</script>
+</body>
+</html>
